@@ -29,6 +29,18 @@
             btn.style.left = randomX + "px";
             btn.style.top = randomY + "px";
         }
-        setInterval(getMove, 700);
+        setInterval(getMove, 1000);
+        function getFaster(){
+             const btn = document.getElementById("ShooBtn");
+            const maxX = window.innerWidth - btn.offsetWidth;
+            const maxY = window.innerHeight - btn.offsetHeight;
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+            btn.style.left = randomX + "px";
+            btn.style.top = randomY + "px";
+            if (document.getElementById("ShooBtn").onClikc == true){
+                setInterval(getMove, -100);
+            }
+        }
         </script>
 </body>
