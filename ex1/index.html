@@ -1,0 +1,34 @@
+<head>
+    <style>
+        #colorBtn{
+            color:black;
+            background-color: lightblue;
+            border-color: purple;
+                }
+        #ShooBtn{
+            color:black;
+            background-color: red;
+            border-color: orange;
+            position: absolute;
+            width: 100px;
+            height: 50px;
+        }
+    </style>
+</head>
+<body>
+    <h1 style = "color: red;">Hello World!</h1>
+    <button id = "colorBtn" onmouseover = "document.getElementById('colorBtn').innerText+='!'"onClick = "alert('hi')"> Change Color </button>
+    <button id = "ShooBtn" onClick = "alert('nice job')">Try to Get Me</button>
+    <script>
+        function getMove(){
+            const btn = document.getElementById("ShooBtn");
+            const maxX = window.innerWidth - btn.offsetWidth;
+            const maxY = window.innerHeight - btn.offsetHeight;
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+            btn.style.left = randomX + "px";
+            btn.style.top = randomY + "px";
+        }
+        setInterval(getMove, 700);
+        </script>
+</body>
