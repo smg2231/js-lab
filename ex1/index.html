@@ -20,6 +20,7 @@
     <button id = "colorBtn" onmouseover = "document.getElementById('colorBtn').innerText+='!'"onClick = "alert('hi')"> Change Color </button>
     <button id = "ShooBtn" onClick = "alert('nice job')">Try to Get Me</button>
     <script>
+        //sets the buttons x, y position to random spots on the screen
         function getMove(){
             const btn = document.getElementById("ShooBtn");
             const maxX = window.innerWidth - btn.offsetWidth;
@@ -29,18 +30,13 @@
             btn.style.left = randomX + "px";
             btn.style.top = randomY + "px";
         }
-        setInterval(getMove, 1000);
-        function getFaster(){
-             const btn = document.getElementById("ShooBtn");
-            const maxX = window.innerWidth - btn.offsetWidth;
-            const maxY = window.innerHeight - btn.offsetHeight;
-            const randomX = Math.floor(Math.random() * maxX);
-            const randomY = Math.floor(Math.random() * maxY);
-            btn.style.left = randomX + "px";
-            btn.style.top = randomY + "px";
-            if (document.getElementById("ShooBtn").onClikc == true){
-                setInterval(getMove, -100);
-            }
-        }
-        </script>
-</body>
+
+        let intervalTime = 2000;
+        let moveInterval = setInterval(getMove, intervalTime);
+        document.getElementById("ShooBtn").addEventListener("click", function() {
+            clearInterval(moveInterval);
+            intervalTime = Math.max(intervalTime - 200); // Decrease by 200ms every click
+            moveInterval = setInterval(getMove, intervalTime);
+        });
+    </script>
+    </body>
