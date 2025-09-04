@@ -2,7 +2,7 @@
  
 
 el.addEventListener('mouseover', () => {
-        document.getElementById('btn1').innerText+='!'
+        el.innerText+='!'
 })
 el.addEventListener('click', () => {
         alert('hi')
