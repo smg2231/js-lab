@@ -1,0 +1,15 @@
+<h1 style="color:blue">taco Bell</h1>
+<p id = "dynamicText">content goes here</p>
+
+<script>
+    console.log("works?");
+    fetch('https://swapi.tech/api/people/1/')
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Network response was not OK');
+            }
+            return response.json();
+    }).then(data => {
+        console.log('Character Data:', data);
+    })
+</script>
