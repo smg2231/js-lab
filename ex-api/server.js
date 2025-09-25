@@ -36,7 +36,12 @@ app.get('/animals', (req, res) => {
 })
 app.post('/dogs', (req, res) => {
   console.log(req.body)
+  animals.push(req.body)
   res.send('you gave me a dog')
+})
+
+app.get('/animals/:id', (req, res) => {
+  res.send(animals[req.params.id])
 })
 app.listen(port, () => {
   console.log(`Example app listening on port ${port}`)
