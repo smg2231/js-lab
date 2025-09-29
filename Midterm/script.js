@@ -8,8 +8,6 @@ Input.addEventListener('keypress', (event) => {
   if (event.keyCode == 13) {
     getWeather(Input.value);
 
-    /*-------------------FUNCTION TO DISPLAY DATE AND TIME USING MOMENT.JS-------------------*/
-
     const date = moment();
     document.getElementById('date').innerHTML = date.format(
       'Mo MMM YYYY dddd, h:mm:ss'
